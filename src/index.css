@@ -16,6 +16,7 @@
   --secondary-foreground: oklch(0.25 0.03 265);
   --destructive: oklch(0.55 0.22 27);
   --success: oklch(0.52 0.14 155);
+  --warning: oklch(0.55 0.13 75);
   --ring: oklch(0.51 0.23 277);
   --sidebar: oklch(0.965 0.006 265);
   --radius: 0.5rem;
@@ -35,6 +36,7 @@
   --secondary-foreground: oklch(0.95 0.01 265);
   --destructive: oklch(0.7 0.19 25);
   --success: oklch(0.76 0.16 155);
+  --warning: oklch(0.82 0.15 85);
   --ring: oklch(0.62 0.2 277);
   --sidebar: oklch(0.14 0.018 265);
 }
@@ -53,6 +55,7 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-destructive: var(--destructive);
   --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-ring: var(--ring);
   --color-sidebar: var(--sidebar);
   --radius-md: var(--radius);

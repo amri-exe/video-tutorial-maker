@@ -1,18 +1,76 @@
 {
-  "app": { "name": "amrigolek Video Tutorial Maker", "loading": "Loading…", "loadFailed": "Settings failed to load." },
-  "nav": { "projects": "Projects", "settings": "Settings" },
+  "app": {
+    "name": "amrigolek Video Tutorial Maker",
+    "loading": "Loading…",
+    "loadFailed": "Settings failed to load."
+  },
+  "nav": {
+    "projects": "Projects",
+    "settings": "Settings"
+  },
   "projects": {
     "title": "Projects",
     "emptyTitle": "No projects yet",
-    "emptyBody": "Your tutorial video projects will appear here. Start by filling in the AI voice settings.",
+    "emptyBody": "Create a project to start writing a script. Fill in the AI voice Settings first so narration can be generated.",
     "newProject": "New project",
-    "comingSoon": "Coming soon",
-    "openSettings": "Open Settings"
+    "openSettings": "Open Settings",
+    "namePlaceholder": "New project name",
+    "steps": "{{n}} steps"
+  },
+  "editor": {
+    "back": "Projects",
+    "addStep": "Add step",
+    "pasteScript": "Paste script",
+    "generateAll": "Generate all ({{n}})",
+    "stop": "Stop",
+    "batchProgress": "Generating voice {{current}} of {{total}}…",
+    "batchDone": "{{done}} voices generated.",
+    "batchStopped": "Stopped. {{done}} of {{total}} voices generated.",
+    "step": "Step {{number}}",
+    "noScriptYet": "No script yet",
+    "totals": "Total {{chars}} characters · narration {{duration}}",
+    "pending": "{{chars}} characters not voiced yet",
+    "emptyTitle": "No steps yet",
+    "emptyBody": "Add steps one by one, or paste a finished script.",
+    "panelTitle": "Script & Voice · Step {{number}}",
+    "panelDescription": "The script is read by the AI voice. Saved automatically.",
+    "screenTextHint": "A short title shown in the video. Optional.",
+    "screenTextPlaceholder": "Example: Open the File menu",
+    "scriptPlaceholder": "Write what is spoken for this step.",
+    "chars": "{{chars}} / {{max}} characters",
+    "tooLong": "A step's script can have at most {{max}} characters. Split it into several steps.",
+    "staleHint": "The script or voice settings changed since this voice was generated. The old voice can still be played.",
+    "generate": "Generate voice",
+    "regenerate": "Regenerate voice",
+    "play": "Play",
+    "stopPlay": "Stop",
+    "moveUp": "Up",
+    "moveDown": "Down",
+    "delete": "Delete step",
+    "deleteConfirm": "Yes, delete",
+    "cancel": "Cancel",
+    "pasteTitle": "Paste script",
+    "pasteDescription": "Each paragraph becomes a new step at the end of the project. Separate paragraphs with a blank line.",
+    "pastePlaceholder": "Paste the script here.",
+    "pasteCount": "{{n}} paragraphs detected",
+    "pasteConfirm": "Create {{n}} steps",
+    "status": {
+      "empty": "Empty",
+      "none": "No voice yet",
+      "busy": "Generating",
+      "ready": "Ready",
+      "stale": "Stale",
+      "failed": "Failed"
+    }
   },
   "settings": {
     "title": "Settings",
     "subtitle": "Every field is filled in by hand and stored on this PC.",
-    "tabs": { "general": "General", "voice": "AI Voice", "pilot": "AI Pilot" },
+    "tabs": {
+      "general": "General",
+      "voice": "AI Voice",
+      "pilot": "AI Pilot"
+    },
     "general": {
       "title": "Appearance",
       "language": "Language",
@@ -62,7 +120,13 @@
     "sampleText": "Sample text",
     "typingCps": "Typing speed (characters per second, 1–20)",
     "maxSteps": "Step limit per session",
-    "costLimitUsd": "Cost limit per session (USD)"
+    "costLimitUsd": "Cost limit per session (USD)",
+    "projectName": "Project name",
+    "project": "Project",
+    "step": "Step",
+    "script": "Script",
+    "screenText": "On-screen text",
+    "narration": "Voice"
   },
   "actions": {
     "save": "Save",
@@ -93,7 +157,7 @@
     "rate_limited": "The service quota or rate limit was exceeded. Try again later.",
     "http": "The service returned an error (status {{detail}}).",
     "network": "The service could not be reached. Check the internet connection.",
-    "io": "Failed to read or write the settings file.",
+    "io": "Failed to read or write a file on this PC.",
     "unknown": "An unknown error occurred."
   }
 }

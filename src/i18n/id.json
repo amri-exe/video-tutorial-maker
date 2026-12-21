@@ -1,18 +1,76 @@
 {
-  "app": { "name": "amrigolek Video Tutorial Maker", "loading": "Memuat…", "loadFailed": "Pengaturan gagal dimuat." },
-  "nav": { "projects": "Proyek", "settings": "Pengaturan" },
+  "app": {
+    "name": "amrigolek Video Tutorial Maker",
+    "loading": "Memuat…",
+    "loadFailed": "Pengaturan gagal dimuat."
+  },
+  "nav": {
+    "projects": "Proyek",
+    "settings": "Pengaturan"
+  },
   "projects": {
     "title": "Proyek",
     "emptyTitle": "Belum ada proyek",
-    "emptyBody": "Proyek video tutorial akan muncul di sini. Mulai dengan mengisi Pengaturan suara AI.",
+    "emptyBody": "Buat proyek untuk mulai menulis naskah. Isi dulu Pengaturan suara AI supaya narasi bisa dibuat.",
     "newProject": "Proyek baru",
-    "comingSoon": "Segera hadir",
-    "openSettings": "Buka Pengaturan"
+    "openSettings": "Buka Pengaturan",
+    "namePlaceholder": "Nama proyek baru",
+    "steps": "{{n}} langkah"
+  },
+  "editor": {
+    "back": "Proyek",
+    "addStep": "Tambah langkah",
+    "pasteScript": "Tempel naskah",
+    "generateAll": "Buat semua ({{n}})",
+    "stop": "Hentikan",
+    "batchProgress": "Membuat suara {{current}} dari {{total}}…",
+    "batchDone": "{{done}} suara dibuat.",
+    "batchStopped": "Dihentikan. {{done}} dari {{total}} suara dibuat.",
+    "step": "Langkah {{number}}",
+    "noScriptYet": "Belum ada naskah",
+    "totals": "Total {{chars}} huruf · narasi {{duration}}",
+    "pending": "{{chars}} huruf belum dibuat suaranya",
+    "emptyTitle": "Belum ada langkah",
+    "emptyBody": "Tambah langkah satu per satu, atau tempel naskah yang sudah jadi.",
+    "panelTitle": "Naskah & Suara · Langkah {{number}}",
+    "panelDescription": "Naskah dibacakan oleh suara AI. Tersimpan otomatis.",
+    "screenTextHint": "Judul pendek yang tampil di video. Boleh kosong.",
+    "screenTextPlaceholder": "Contoh: Buka menu Berkas",
+    "scriptPlaceholder": "Tulis kalimat yang dibacakan untuk langkah ini.",
+    "chars": "{{chars}} / {{max}} huruf",
+    "tooLong": "Naskah satu langkah paling banyak {{max}} huruf. Pecah jadi beberapa langkah.",
+    "staleHint": "Naskah atau pengaturan suara berubah sejak suara ini dibuat. Suara lama masih bisa diputar.",
+    "generate": "Buat suara",
+    "regenerate": "Buat ulang suara",
+    "play": "Putar",
+    "stopPlay": "Hentikan",
+    "moveUp": "Naik",
+    "moveDown": "Turun",
+    "delete": "Hapus langkah",
+    "deleteConfirm": "Ya, hapus",
+    "cancel": "Batal",
+    "pasteTitle": "Tempel naskah",
+    "pasteDescription": "Tiap paragraf jadi satu langkah baru di akhir proyek. Pisahkan paragraf dengan baris kosong.",
+    "pastePlaceholder": "Tempel naskah di sini.",
+    "pasteCount": "{{n}} paragraf terbaca",
+    "pasteConfirm": "Jadikan {{n}} langkah",
+    "status": {
+      "empty": "Kosong",
+      "none": "Belum ada suara",
+      "busy": "Sedang dibuat",
+      "ready": "Siap",
+      "stale": "Usang",
+      "failed": "Gagal"
+    }
   },
   "settings": {
     "title": "Pengaturan",
     "subtitle": "Semua isian diisi manual dan disimpan di PC ini.",
-    "tabs": { "general": "Umum", "voice": "Suara AI", "pilot": "Pilot AI" },
+    "tabs": {
+      "general": "Umum",
+      "voice": "Suara AI",
+      "pilot": "Pilot AI"
+    },
     "general": {
       "title": "Tampilan",
       "language": "Bahasa",
@@ -62,7 +120,13 @@
     "sampleText": "Teks contoh",
     "typingCps": "Kecepatan ketik (huruf per detik, 1–20)",
     "maxSteps": "Batas langkah per sesi",
-    "costLimitUsd": "Batas biaya per sesi (USD)"
+    "costLimitUsd": "Batas biaya per sesi (USD)",
+    "projectName": "Nama proyek",
+    "project": "Proyek",
+    "step": "Langkah",
+    "script": "Naskah",
+    "screenText": "Teks di layar",
+    "narration": "Suara"
   },
   "actions": {
     "save": "Simpan",
@@ -93,7 +157,7 @@
     "rate_limited": "Kuota atau batas layanan terlampaui. Coba lagi nanti.",
     "http": "Layanan membalas galat (status {{detail}}).",
     "network": "Layanan tidak bisa dihubungi. Periksa koneksi internet.",
-    "io": "Gagal membaca atau menulis berkas pengaturan.",
+    "io": "Gagal membaca atau menulis berkas di PC ini.",
     "unknown": "Terjadi galat yang tidak dikenal."
   }
 }

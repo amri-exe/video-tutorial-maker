@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -10,6 +11,16 @@ type ActionState = { kind: "idle" } | { kind: "busy" } | { kind: "ok" | "error";
 /** Galat isian di form: pesan sudah diterjemahkan, tidak perlu dipetakan lagi. */
 export class FormError extends Error {}
 
+/** Mengubah galat apa pun menjadi kalimat untuk pengguna, dalam bahasa aktif. */
+export function describeError(t: TFunction, error: unknown): string {
+  if (error instanceof FormError) return error.message;
+  if (isAppError(error)) {
+    const field = error.detail ? t(`fields.${error.detail}`, { defaultValue: error.detail }) : "";
+    return t(`errors.${error.code}`, { field, detail: error.detail, defaultValue: t("errors.unknown") });
+  }
+  return t("errors.unknown");
+}
+
 /** Menjalankan satu aksi (simpan, uji, coba) dan menyimpan pesan hasilnya. */
 export function useAction() {
   const { t } = useTranslation();
@@ -21,14 +32,7 @@ export function useAction() {
       try {
         setState({ kind: "ok", message: await action() });
       } catch (error) {
-        let message = t("errors.unknown");
-        if (error instanceof FormError) {
-          message = error.message;
-        } else if (isAppError(error)) {
-          const field = error.detail ? t(`fields.${error.detail}`, { defaultValue: error.detail }) : "";
-          message = t(`errors.${error.code}`, { field, detail: error.detail, defaultValue: t("errors.unknown") });
-        }
-        setState({ kind: "error", message });
+        setState({ kind: "error", message: describeError(t, error) });
       }
     },
     [t],

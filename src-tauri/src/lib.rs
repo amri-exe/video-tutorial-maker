@@ -6,6 +6,7 @@
 
 pub mod commands;
 pub mod error;
+pub mod project;
 pub mod providers;
 pub mod secrets;
 pub mod settings;
@@ -20,6 +21,16 @@ pub fn run() {
             commands::kunci_hapus,
             commands::koneksi_uji,
             commands::suara_coba,
+            project::commands::proyek_daftar,
+            project::commands::proyek_buat,
+            project::commands::langkah_daftar,
+            project::commands::langkah_tambah,
+            project::commands::langkah_simpan,
+            project::commands::langkah_hapus,
+            project::commands::langkah_pindah,
+            project::commands::naskah_tempel,
+            project::commands::narasi_buat,
+            project::commands::narasi_audio,
         ])
         .run(tauri::generate_context!())
         .expect("gagal menjalankan aplikasi");
