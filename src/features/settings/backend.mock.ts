@@ -21,6 +21,7 @@ export const defaultSettings: Settings = {
     maxSteps: null,
     costLimitUsd: null,
   },
+  recorder: { fps: 30, microphone: null },
 };
 
 let settings = structuredClone(defaultSettings);

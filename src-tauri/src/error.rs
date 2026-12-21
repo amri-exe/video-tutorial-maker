@@ -24,6 +24,16 @@ pub enum ErrorCode {
     Network,
     /// Gagal membaca atau menulis berkas pengaturan.
     Io,
+    /// Perekam sedang dipakai.
+    Busy,
+    /// Tidak ada rekaman yang sedang berjalan.
+    NotRecording,
+    /// Sidecar FFmpeg tidak ditemukan atau tidak bisa dijalankan.
+    FfmpegMissing,
+    /// FFmpeg berhenti dengan galat. `detail` = baris terakhir pesannya.
+    Ffmpeg,
+    /// Fitur hanya tersedia di Windows.
+    Unsupported,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]

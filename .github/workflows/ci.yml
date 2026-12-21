@@ -44,6 +44,12 @@ jobs:
         with:
           workspaces: src-tauri
       - run: npm ci
+      # FFmpeg (sidecar) tidak ada di repo; Rust menolak dibangun tanpanya.
+      - uses: actions/cache@v4
+        with:
+          path: src-tauri/binaries
+          key: ffmpeg-${{ hashFiles('scripts/ffmpeg.lock.json') }}
+      - run: npm run ffmpeg:unduh
       # Rust butuh folder dist saat kompilasi, jadi frontend dibangun dulu.
       - run: npm run build
       - run: cargo fmt --check

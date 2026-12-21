@@ -5,6 +5,7 @@ export type Theme = "dark" | "light";
 export type VoiceProviderId = "elevenlabs" | "azure";
 export type PilotProviderId = "claude" | "openai";
 export type MouseSpeed = "slow" | "medium" | "fast";
+export type RecorderFps = 30 | 60;
 export type SecretId = VoiceProviderId | PilotProviderId;
 
 export interface Settings {
@@ -23,6 +24,7 @@ export interface Settings {
     maxSteps: number | null;
     costLimitUsd: number | null;
   };
+  recorder: { fps: RecorderFps; microphone: string | null };
 }
 
 export type SecretStatus = Record<SecretId, boolean>;
@@ -36,7 +38,12 @@ export type ErrorCode =
   | "rate_limited"
   | "http"
   | "network"
-  | "io";
+  | "io"
+  | "busy"
+  | "not_recording"
+  | "ffmpeg_missing"
+  | "ffmpeg"
+  | "unsupported";
 
 export interface AppError {
   code: ErrorCode;

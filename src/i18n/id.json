@@ -1,6 +1,14 @@
 {
-  "app": { "name": "amrigolek Video Tutorial Maker", "loading": "Memuat…", "loadFailed": "Pengaturan gagal dimuat." },
-  "nav": { "projects": "Proyek", "settings": "Pengaturan" },
+  "app": {
+    "name": "amrigolek Video Tutorial Maker",
+    "loading": "Memuat…",
+    "loadFailed": "Pengaturan gagal dimuat."
+  },
+  "nav": {
+    "projects": "Proyek",
+    "settings": "Pengaturan",
+    "recorder": "Rekam"
+  },
   "projects": {
     "title": "Proyek",
     "emptyTitle": "Belum ada proyek",
@@ -12,7 +20,11 @@
   "settings": {
     "title": "Pengaturan",
     "subtitle": "Semua isian diisi manual dan disimpan di PC ini.",
-    "tabs": { "general": "Umum", "voice": "Suara AI", "pilot": "Pilot AI" },
+    "tabs": {
+      "general": "Umum",
+      "voice": "Suara AI",
+      "pilot": "Pilot AI"
+    },
     "general": {
       "title": "Tampilan",
       "language": "Bahasa",
@@ -49,6 +61,12 @@
       "placeholderEmpty": "Tempel kunci API di sini",
       "hint": "Disimpan di berkas .env di PC ini, tidak di repo. Kunci tidak ditampilkan lagi setelah disimpan.",
       "delete": "Hapus kunci"
+    },
+    "recorder": {
+      "title": "Perekam",
+      "description": "Dipakai setiap kali merekam layar.",
+      "fps30": "30 fps (file lebih kecil)",
+      "fps60": "60 fps (gerakan lebih halus)"
     }
   },
   "fields": {
@@ -62,7 +80,12 @@
     "sampleText": "Teks contoh",
     "typingCps": "Kecepatan ketik (huruf per detik, 1–20)",
     "maxSteps": "Batas langkah per sesi",
-    "costLimitUsd": "Batas biaya per sesi (USD)"
+    "costLimitUsd": "Batas biaya per sesi (USD)",
+    "fps": "Frame per detik",
+    "monitor": "Monitor",
+    "microphone": "Mikrofon",
+    "area": "Area rekam",
+    "label": "Label penanda"
   },
   "actions": {
     "save": "Simpan",
@@ -94,6 +117,51 @@
     "http": "Layanan membalas galat (status {{detail}}).",
     "network": "Layanan tidak bisa dihubungi. Periksa koneksi internet.",
     "io": "Gagal membaca atau menulis berkas pengaturan.",
-    "unknown": "Terjadi galat yang tidak dikenal."
+    "unknown": "Terjadi galat yang tidak dikenal.",
+    "busy": "Perekam sedang dipakai.",
+    "not_recording": "Tidak ada rekaman yang sedang berjalan.",
+    "ffmpeg_missing": "FFmpeg tidak ditemukan. Pasang ulang aplikasi.",
+    "ffmpeg": "FFmpeg berhenti dengan galat: {{detail}}",
+    "unsupported": "Perekam hanya tersedia di Windows."
+  },
+  "recorder": {
+    "title": "Rekam layar",
+    "subtitle": "Rekam layar penuh atau satu area, dengan atau tanpa mikrofon.",
+    "loadingSources": "Mencari monitor dan mikrofon…",
+    "sourcesFailed": "Sumber rekaman tidak bisa dibaca",
+    "reload": "Muat ulang",
+    "sourceTitle": "Sumber",
+    "sourceDescription": "Pilih yang direkam sebelum menekan Rekam.",
+    "monitorPrimary": "Monitor {{number}} (utama), {{width}}×{{height}}",
+    "monitorOther": "Monitor {{number}}, {{width}}×{{height}}",
+    "noMonitor": "Tidak ada monitor yang bisa direkam.",
+    "mode": "Yang direkam",
+    "modeFull": "Layar penuh",
+    "modeArea": "Area",
+    "area": {
+      "x": "Jarak dari kiri",
+      "y": "Jarak dari atas",
+      "width": "Lebar",
+      "height": "Tinggi",
+      "invalid": "Tidak muat di monitor",
+      "hint": "Dalam piksel, dihitung dari pojok kiri atas monitor. Lebar dan tinggi dibulatkan ke angka genap, paling kecil 64."
+    },
+    "noMicrophone": "Tanpa mikrofon",
+    "microphoneHint": "Suara dari speaker belum ikut direkam.",
+    "fpsValue": "{{fps}} fps",
+    "changeInSettings": "Ubah di Pengaturan",
+    "start": "Rekam",
+    "stop": "Stop (F10)",
+    "cancel": "Batal",
+    "countdown": "Rekaman segera mulai. Jendela ini akan mengecil.",
+    "cancelled": "Rekaman dibatalkan.",
+    "started": "Rekaman dimulai.",
+    "stopRequested": "Menutup rekaman…",
+    "state": {
+      "starting": "Menyiapkan…",
+      "recording": "Merekam. Tekan F10 untuk berhenti.",
+      "stopping": "Menyimpan video…"
+    },
+    "done": "Rekaman tersimpan ({{duration}})."
   }
 }

@@ -2,7 +2,7 @@
 
 Aplikasi desktop Windows untuk membuat video tutorial: rekam layar, naskah per langkah, suara AI, dan ekspor MP4.
 
-Status: **Tahap 1, bagian 1** (kerangka aplikasi dan layar Pengaturan). Perekam, naskah, ekspor, dan Mode Otomatis menyusul.
+Status: **Tahap 1, bagian 1–2** (kerangka, layar Pengaturan, perekam layar + mikrofon). Naskah, ekspor, dan Mode Otomatis menyusul.
 
 ## Stack
 
@@ -16,8 +16,11 @@ Prasyarat: Node.js LTS, Rust (toolchain msvc), Visual Studio Build Tools (C++), 
 
 ```
 npm install
+npm run ffmpeg:unduh
 npm run tauri dev
 ```
+
+`npm run ffmpeg:unduh` mengunduh FFmpeg (dipakai perekam dan ekspor) ke `src-tauri/binaries/`. Berkas itu tidak masuk repo. Versi dan SHA-256 dikunci di `scripts/ffmpeg.lock.json`. Cukup dijalankan sekali, dan lagi bila versinya diganti.
 
 Installer: `npm run tauri build`, hasilnya di `src-tauri/target/release/bundle/`.
 

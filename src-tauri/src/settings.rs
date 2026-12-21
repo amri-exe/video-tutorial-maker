@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 
 use crate::error::{AppError, AppResult};
+use crate::recorder::args::FPS_CHOICES;
 
 const FILE_NAME: &str = "settings.json";
 
@@ -118,12 +119,33 @@ impl Default for PilotSettings {
     }
 }
 
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct RecorderSettings {
+    /// Frame per detik: 30 atau 60.
+    pub fps: u32,
+    /// Id mikrofon yang terakhir dipakai. Kosong = tanpa mikrofon.
+    pub microphone: Option<String>,
+}
+
+const RECORDER_FPS_DEFAULT: u32 = 30;
+
+impl Default for RecorderSettings {
+    fn default() -> Self {
+        Self {
+            fps: RECORDER_FPS_DEFAULT,
+            microphone: None,
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Settings {
     pub general: GeneralSettings,
     pub voice: VoiceSettings,
     pub pilot: PilotSettings,
+    pub recorder: RecorderSettings,
 }
 
 impl Settings {
@@ -153,6 +175,9 @@ impl Settings {
             if !limit.is_finite() || limit <= 0.0 {
                 return Err(AppError::invalid_field("costLimitUsd"));
             }
+        }
+        if !FPS_CHOICES.contains(&self.recorder.fps) {
+            return Err(AppError::invalid_field("fps"));
         }
         Ok(self)
     }
@@ -219,6 +244,8 @@ mod tests {
         assert_eq!(settings.pilot.cost_limit_usd, None);
         assert_eq!(settings.pilot.mouse_speed, MouseSpeed::Medium);
         assert_eq!(settings.pilot.typing_cps, 8);
+        assert_eq!(settings.recorder.fps, 30);
+        assert_eq!(settings.recorder.microphone, None);
     }
 
     #[test]
@@ -275,6 +302,13 @@ mod tests {
         assert_eq!(
             save(dir.path(), settings).unwrap_err().code,
             ErrorCode::InvalidField
+        );
+
+        let mut settings = Settings::default();
+        settings.recorder.fps = 24;
+        assert_eq!(
+            save(dir.path(), settings).unwrap_err(),
+            AppError::invalid_field("fps")
         );
 
         let mut settings = Settings::default();

@@ -11,3 +11,6 @@ src-tauri/gen/
 *.log
 .DS_Store
 Thumbs.db
+
+# FFmpeg (sidecar) diunduh dengan scripts/fetch-ffmpeg.ps1, tidak masuk repo.
+src-tauri/binaries/

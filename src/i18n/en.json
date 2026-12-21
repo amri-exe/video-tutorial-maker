@@ -1,6 +1,14 @@
 {
-  "app": { "name": "amrigolek Video Tutorial Maker", "loading": "Loading…", "loadFailed": "Settings failed to load." },
-  "nav": { "projects": "Projects", "settings": "Settings" },
+  "app": {
+    "name": "amrigolek Video Tutorial Maker",
+    "loading": "Loading…",
+    "loadFailed": "Settings failed to load."
+  },
+  "nav": {
+    "projects": "Projects",
+    "settings": "Settings",
+    "recorder": "Record"
+  },
   "projects": {
     "title": "Projects",
     "emptyTitle": "No projects yet",
@@ -12,7 +20,11 @@
   "settings": {
     "title": "Settings",
     "subtitle": "Every field is filled in by hand and stored on this PC.",
-    "tabs": { "general": "General", "voice": "AI Voice", "pilot": "AI Pilot" },
+    "tabs": {
+      "general": "General",
+      "voice": "AI Voice",
+      "pilot": "AI Pilot"
+    },
     "general": {
       "title": "Appearance",
       "language": "Language",
@@ -49,6 +61,12 @@
       "placeholderEmpty": "Paste the API key here",
       "hint": "Stored in a .env file on this PC, not in the repo. The key is not shown again after saving.",
       "delete": "Delete key"
+    },
+    "recorder": {
+      "title": "Recorder",
+      "description": "Used every time you record the screen.",
+      "fps30": "30 fps (smaller file)",
+      "fps60": "60 fps (smoother motion)"
     }
   },
   "fields": {
@@ -62,7 +80,12 @@
     "sampleText": "Sample text",
     "typingCps": "Typing speed (characters per second, 1–20)",
     "maxSteps": "Step limit per session",
-    "costLimitUsd": "Cost limit per session (USD)"
+    "costLimitUsd": "Cost limit per session (USD)",
+    "fps": "Frames per second",
+    "monitor": "Monitor",
+    "microphone": "Microphone",
+    "area": "Recording area",
+    "label": "Marker label"
   },
   "actions": {
     "save": "Save",
@@ -94,6 +117,51 @@
     "http": "The service returned an error (status {{detail}}).",
     "network": "The service could not be reached. Check the internet connection.",
     "io": "Failed to read or write the settings file.",
-    "unknown": "An unknown error occurred."
+    "unknown": "An unknown error occurred.",
+    "busy": "The recorder is in use.",
+    "not_recording": "No recording is running.",
+    "ffmpeg_missing": "FFmpeg was not found. Reinstall the app.",
+    "ffmpeg": "FFmpeg stopped with an error: {{detail}}",
+    "unsupported": "The recorder is only available on Windows."
+  },
+  "recorder": {
+    "title": "Record screen",
+    "subtitle": "Record the full screen or one area, with or without a microphone.",
+    "loadingSources": "Looking for monitors and microphones…",
+    "sourcesFailed": "Recording sources could not be read",
+    "reload": "Reload",
+    "sourceTitle": "Source",
+    "sourceDescription": "Choose what to record before pressing Record.",
+    "monitorPrimary": "Monitor {{number}} (primary), {{width}}×{{height}}",
+    "monitorOther": "Monitor {{number}}, {{width}}×{{height}}",
+    "noMonitor": "No monitor can be recorded.",
+    "mode": "What to record",
+    "modeFull": "Full screen",
+    "modeArea": "Area",
+    "area": {
+      "x": "Offset from left",
+      "y": "Offset from top",
+      "width": "Width",
+      "height": "Height",
+      "invalid": "Does not fit on the monitor",
+      "hint": "In pixels, measured from the top-left corner of the monitor. Width and height are rounded to even numbers, 64 at the smallest."
+    },
+    "noMicrophone": "No microphone",
+    "microphoneHint": "Sound from the speakers is not recorded yet.",
+    "fpsValue": "{{fps}} fps",
+    "changeInSettings": "Change in Settings",
+    "start": "Record",
+    "stop": "Stop (F10)",
+    "cancel": "Cancel",
+    "countdown": "Recording is about to start. This window will minimize.",
+    "cancelled": "Recording cancelled.",
+    "started": "Recording started.",
+    "stopRequested": "Closing the recording…",
+    "state": {
+      "starting": "Preparing…",
+      "recording": "Recording. Press F10 to stop.",
+      "stopping": "Saving the video…"
+    },
+    "done": "Recording saved ({{duration}})."
   }
 }
