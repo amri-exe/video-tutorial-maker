@@ -207,7 +207,7 @@
       "countdown": "Starting in {{seconds}}…",
       "thinking": "The AI is thinking…",
       "acting": "The pilot is working…",
-      "waitingSecret": "Fill it in yourself on screen, then press F9 or Continue.",
+      "waitingSecret": "The pilot is waiting for you. Fill it in yourself on screen (the AI cannot see the screen now), then press F9 or Continue.",
       "waitingRisky": "The AI asks permission: {{reason}}",
       "waitingFailed": "Step failed: {{reason}}",
       "finished": "Finished.",
@@ -230,6 +230,7 @@
       "done": "Done",
       "skipped": "Skipped",
       "failed": "Failed",
+      "stopped": "Stopped",
       "recorder": "The screen recorder is not connected to Auto Mode yet, so this session produced no clip."
     }
   }

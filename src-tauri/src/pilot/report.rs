@@ -29,6 +29,8 @@ pub enum StepStatus {
     Done,
     Skipped,
     Failed,
+    /// Sesi dihentikan saat langkah ini sedang dikerjakan.
+    Stopped,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]

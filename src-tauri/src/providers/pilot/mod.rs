@@ -352,7 +352,7 @@ pub(crate) fn plan_system_prompt(language: Language) -> String {
          - `secret`: true only for a step where a password, PIN, OTP, CAPTCHA or other private value \
          is entered. The human does those steps; never put a real or invented secret in any field.\n\n\
          Keep the plan short: 3 to 12 steps. Start from the Windows desktop unless told otherwise. \
-         Write `title`, `narration` and `onScreenText` in {language}. Write `instruction` in English.",
+         Write `title`, `instruction`, `narration` and `onScreenText` in {language}.",
         language = language_name(language),
     )
 }

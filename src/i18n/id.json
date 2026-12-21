@@ -207,7 +207,7 @@
       "countdown": "Mulai dalam {{seconds}}…",
       "thinking": "AI sedang berpikir…",
       "acting": "Pilot sedang bekerja…",
-      "waitingSecret": "Isi sendiri di layar, lalu tekan F9 atau Lanjut.",
+      "waitingSecret": "Pilot menunggu Anda. Isi sendiri di layar (AI tidak melihat layar sekarang), lalu tekan F9 atau Lanjut.",
       "waitingRisky": "AI minta izin: {{reason}}",
       "waitingFailed": "Langkah gagal: {{reason}}",
       "finished": "Selesai.",
@@ -230,6 +230,7 @@
       "done": "Selesai",
       "skipped": "Dilewati",
       "failed": "Gagal",
+      "stopped": "Dihentikan",
       "recorder": "Perekam layar belum tersambung ke Mode Otomatis, jadi sesi ini belum menghasilkan klip."
     }
   }

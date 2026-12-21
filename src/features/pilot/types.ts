@@ -53,7 +53,7 @@ export interface PilotStatus {
 
 export type Decision = "continue" | "retry" | "skip" | "stop";
 
-export type StepStatus = "done" | "skipped" | "failed";
+export type StepStatus = "done" | "skipped" | "failed" | "stopped";
 
 export interface RunReport {
   outcome: "finished" | "stopped" | "failed";

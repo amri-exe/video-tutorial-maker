@@ -227,20 +227,18 @@ impl Engine<'_> {
             let end = self.run_step_with_retry(&mut progress, &context).await;
             blocking(|| self.hands.release_all());
             let status = match &end {
-                StepEnd::Done => Some(StepStatus::Done),
-                StepEnd::Skipped => Some(StepStatus::Skipped),
-                StepEnd::Failed { .. } | StepEnd::Budget(_) => Some(StepStatus::Failed),
-                StepEnd::Stopped => None,
+                StepEnd::Done => StepStatus::Done,
+                StepEnd::Skipped => StepStatus::Skipped,
+                StepEnd::Failed { .. } | StepEnd::Budget(_) => StepStatus::Failed,
+                StepEnd::Stopped => StepStatus::Stopped,
             };
-            if let Some(status) = status {
-                progress.steps.push(StepReport {
-                    number: index + 1,
-                    title: step.title.clone(),
-                    start_ms,
-                    end_ms: self.now(&progress),
-                    status,
-                });
-            }
+            progress.steps.push(StepReport {
+                number: index + 1,
+                title: step.title.clone(),
+                start_ms,
+                end_ms: self.now(&progress),
+                status,
+            });
             match end {
                 StepEnd::Done | StepEnd::Skipped => {}
                 StepEnd::Stopped => {
@@ -1096,7 +1094,8 @@ mod tests {
         }));
         let report = fixture.run(&plan(&["Satu", "Dua"])).await;
         assert_eq!(report.outcome, RunOutcome::Stopped);
-        assert!(report.steps.is_empty());
+        let statuses: Vec<_> = report.steps.iter().map(|step| step.status).collect();
+        assert_eq!(statuses, vec![StepStatus::Stopped]);
         assert_eq!(fixture.states().last(), Some(&RunState::Stopped));
         assert_eq!(fixture.seen.lock().unwrap().sessions, vec![1]);
     }

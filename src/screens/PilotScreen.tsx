@@ -160,6 +160,7 @@ export function PilotScreen({ navigate }: ScreenProps) {
               {(control) => (
                 <Textarea
                   {...control}
+                  spellCheck={false}
                   rows={2}
                   maxLength={500}
                   placeholder={t("pilot.input.topicPlaceholder")}
@@ -173,6 +174,7 @@ export function PilotScreen({ navigate }: ScreenProps) {
               {(control) => (
                 <Textarea
                   {...control}
+                  spellCheck={false}
                   rows={6}
                   placeholder={t("pilot.input.stepsPlaceholder")}
                   value={lines}
@@ -217,7 +219,7 @@ export function PilotScreen({ navigate }: ScreenProps) {
           {problem !== null && plan.steps.length > 0 && (
             <p className="text-sm text-destructive">{t(`pilot.plan.problem.${problem}`)}</p>
           )}
-          <ActionStatus state={starting.state} />
+          {(running || starting.state.kind !== "ok") && <ActionStatus state={starting.state} />}
         </footer>
       </Card>
 
