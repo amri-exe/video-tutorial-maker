@@ -1,0 +1,99 @@
+{
+  "app": { "name": "amrigolek Video Tutorial Maker", "loading": "Loading…", "loadFailed": "Settings failed to load." },
+  "nav": { "projects": "Projects", "settings": "Settings" },
+  "projects": {
+    "title": "Projects",
+    "emptyTitle": "No projects yet",
+    "emptyBody": "Your tutorial video projects will appear here. Start by filling in the AI voice settings.",
+    "newProject": "New project",
+    "comingSoon": "Coming soon",
+    "openSettings": "Open Settings"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Every field is filled in by hand and stored on this PC.",
+    "tabs": { "general": "General", "voice": "AI Voice", "pilot": "AI Pilot" },
+    "general": {
+      "title": "Appearance",
+      "language": "Language",
+      "theme": "Theme",
+      "themeDark": "Dark",
+      "themeLight": "Light"
+    },
+    "voice": {
+      "activeTitle": "Active voice provider",
+      "activeDescription": "Used to create narration in projects.",
+      "active": "Active",
+      "elevenlabsDescription": "Main narration provider.",
+      "azureDescription": "Optional provider.",
+      "sampleText": "Sample text",
+      "sampleDefault": "Hello, this is a sample voice for a tutorial video."
+    },
+    "pilot": {
+      "providerTitle": "Automatic Mode brain",
+      "providerDescription": "The AI service that moves the mouse and types.",
+      "provider": "Provider",
+      "notChosen": "Not chosen",
+      "chosen": "Chosen",
+      "behaviorTitle": "Speed and safety limits",
+      "behaviorDescription": "The step limit and cost limit must be filled in before Automatic Mode can run.",
+      "mouseSpeed": "Mouse speed",
+      "mouseSlow": "Slow",
+      "mouseMedium": "Medium",
+      "mouseFast": "Fast"
+    },
+    "key": {
+      "saved": "Key saved",
+      "empty": "Key not set",
+      "placeholderSaved": "Type to replace the key",
+      "placeholderEmpty": "Paste the API key here",
+      "hint": "Stored in a .env file on this PC, not in the repo. The key is not shown again after saving.",
+      "delete": "Delete key"
+    }
+  },
+  "fields": {
+    "apiKey": "API key",
+    "voiceId": "Voice ID",
+    "modelId": "Model ID",
+    "stability": "Stability (0–1)",
+    "similarity": "Similarity (0–1)",
+    "region": "Region",
+    "voiceName": "Voice name",
+    "sampleText": "Sample text",
+    "typingCps": "Typing speed (characters per second, 1–20)",
+    "maxSteps": "Step limit per session",
+    "costLimitUsd": "Cost limit per session (USD)"
+  },
+  "actions": {
+    "save": "Save",
+    "test": "Test connection",
+    "sample": "Try voice"
+  },
+  "status": {
+    "busy": "Working…",
+    "saved": "Saved.",
+    "testOk": "Connection succeeded.",
+    "sampleOk": "Playing the sample voice.",
+    "keyDeleted": "Key deleted.",
+    "fixFields": "Fix the marked fields."
+  },
+  "validation": {
+    "required": "Required",
+    "unit": "Enter a number between 0 and 1",
+    "positiveInt": "Enter a whole number above 0",
+    "positiveNumber": "Enter a number above 0",
+    "typingCps": "Enter a whole number between 1 and 20"
+  },
+  "errors": {
+    "missing_field": "{{field}} is not filled in.",
+    "invalid_field": "{{field}} has an invalid value.",
+    "missing_key": "The API key has not been saved.",
+    "unauthorized": "The service rejected the API key.",
+    "not_found": "The voice or model was not found on the service.",
+    "rate_limited": "The service quota or rate limit was exceeded. Try again later.",
+    "http": "The service returned an error (status {{detail}}).",
+    "network": "The service could not be reached. Check the internet connection.",
+    "io": "Failed to read or write the settings file.",
+    "unknown": "An unknown error occurred."
+  }
+}
