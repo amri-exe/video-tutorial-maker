@@ -1,0 +1,13 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# Kunci API dan pengaturan lokal tidak boleh masuk repo.
+.env
+.env.*
+!.env.example
+
+*.log
+.DS_Store
+Thumbs.db

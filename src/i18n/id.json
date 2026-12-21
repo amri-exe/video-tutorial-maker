@@ -1,0 +1,99 @@
+{
+  "app": { "name": "amrigolek Video Tutorial Maker", "loading": "Memuat…", "loadFailed": "Pengaturan gagal dimuat." },
+  "nav": { "projects": "Proyek", "settings": "Pengaturan" },
+  "projects": {
+    "title": "Proyek",
+    "emptyTitle": "Belum ada proyek",
+    "emptyBody": "Proyek video tutorial akan muncul di sini. Mulai dengan mengisi Pengaturan suara AI.",
+    "newProject": "Proyek baru",
+    "comingSoon": "Segera hadir",
+    "openSettings": "Buka Pengaturan"
+  },
+  "settings": {
+    "title": "Pengaturan",
+    "subtitle": "Semua isian diisi manual dan disimpan di PC ini.",
+    "tabs": { "general": "Umum", "voice": "Suara AI", "pilot": "Pilot AI" },
+    "general": {
+      "title": "Tampilan",
+      "language": "Bahasa",
+      "theme": "Tema",
+      "themeDark": "Gelap",
+      "themeLight": "Terang"
+    },
+    "voice": {
+      "activeTitle": "Penyedia suara aktif",
+      "activeDescription": "Dipakai untuk membuat narasi di proyek.",
+      "active": "Aktif",
+      "elevenlabsDescription": "Penyedia utama untuk narasi.",
+      "azureDescription": "Penyedia opsional.",
+      "sampleText": "Teks contoh",
+      "sampleDefault": "Halo, ini contoh suara untuk video tutorial."
+    },
+    "pilot": {
+      "providerTitle": "Otak Mode Otomatis",
+      "providerDescription": "Layanan AI yang menggerakkan mouse dan mengetik.",
+      "provider": "Penyedia",
+      "notChosen": "Belum dipilih",
+      "chosen": "Dipilih",
+      "behaviorTitle": "Kecepatan dan batas pengaman",
+      "behaviorDescription": "Batas langkah dan batas biaya wajib diisi sebelum Mode Otomatis bisa jalan.",
+      "mouseSpeed": "Kecepatan mouse",
+      "mouseSlow": "Lambat",
+      "mouseMedium": "Sedang",
+      "mouseFast": "Cepat"
+    },
+    "key": {
+      "saved": "Kunci tersimpan",
+      "empty": "Kunci belum diisi",
+      "placeholderSaved": "Isi untuk mengganti kunci",
+      "placeholderEmpty": "Tempel kunci API di sini",
+      "hint": "Disimpan di berkas .env di PC ini, tidak di repo. Kunci tidak ditampilkan lagi setelah disimpan.",
+      "delete": "Hapus kunci"
+    }
+  },
+  "fields": {
+    "apiKey": "Kunci API",
+    "voiceId": "Voice ID",
+    "modelId": "Model ID",
+    "stability": "Stability (0–1)",
+    "similarity": "Similarity (0–1)",
+    "region": "Region",
+    "voiceName": "Nama suara",
+    "sampleText": "Teks contoh",
+    "typingCps": "Kecepatan ketik (huruf per detik, 1–20)",
+    "maxSteps": "Batas langkah per sesi",
+    "costLimitUsd": "Batas biaya per sesi (USD)"
+  },
+  "actions": {
+    "save": "Simpan",
+    "test": "Uji koneksi",
+    "sample": "Coba suara"
+  },
+  "status": {
+    "busy": "Sedang diproses…",
+    "saved": "Tersimpan.",
+    "testOk": "Koneksi berhasil.",
+    "sampleOk": "Contoh suara diputar.",
+    "keyDeleted": "Kunci dihapus.",
+    "fixFields": "Perbaiki isian yang ditandai."
+  },
+  "validation": {
+    "required": "Wajib diisi",
+    "unit": "Isi angka antara 0 dan 1",
+    "positiveInt": "Isi bilangan bulat lebih dari 0",
+    "positiveNumber": "Isi angka lebih dari 0",
+    "typingCps": "Isi bilangan bulat antara 1 dan 20"
+  },
+  "errors": {
+    "missing_field": "{{field}} belum diisi.",
+    "invalid_field": "{{field}} berisi nilai yang tidak sah.",
+    "missing_key": "Kunci API belum disimpan.",
+    "unauthorized": "Kunci API ditolak oleh layanan.",
+    "not_found": "Suara atau model tidak ditemukan di layanan.",
+    "rate_limited": "Kuota atau batas layanan terlampaui. Coba lagi nanti.",
+    "http": "Layanan membalas galat (status {{detail}}).",
+    "network": "Layanan tidak bisa dihubungi. Periksa koneksi internet.",
+    "io": "Gagal membaca atau menulis berkas pengaturan.",
+    "unknown": "Terjadi galat yang tidak dikenal."
+  }
+}
