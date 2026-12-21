@@ -42,7 +42,9 @@ pub fn encode_bgra(bgra: &[u8], width: u32, height: u32) -> AppResult<Capture> {
         return Err(device_error("screenshot"));
     }
     let rgb: Vec<u8> = bgra
-        .chunks_exact(4)
+        .as_chunks::<4>()
+        .0
+        .iter()
         .flat_map(|pixel| [pixel[2], pixel[1], pixel[0]])
         .collect();
     let full = RgbImage::from_raw(width, height, rgb).ok_or_else(|| device_error("screenshot"))?;
