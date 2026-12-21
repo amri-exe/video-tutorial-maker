@@ -36,7 +36,14 @@ export type ErrorCode =
   | "rate_limited"
   | "http"
   | "network"
-  | "io";
+  | "io"
+  | "cancelled"
+  | "ffmpeg_missing"
+  | "export_invalid"
+  | "export_busy"
+  | "export_media_invalid"
+  | "export_step_failed"
+  | "export_join_failed";
 
 export interface AppError {
   code: ErrorCode;

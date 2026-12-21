@@ -22,8 +22,22 @@ pub enum ErrorCode {
     Http,
     /// Layanan tidak bisa dihubungi.
     Network,
-    /// Gagal membaca atau menulis berkas pengaturan.
+    /// Gagal membaca atau menulis berkas.
     Io,
+    /// Ekspor dibatalkan pengguna.
+    Cancelled,
+    /// FFmpeg tidak ditemukan atau tidak bisa dijalankan.
+    FfmpegMissing,
+    /// Masukan ekspor tidak lolos pemeriksaan (lihat `ekspor_periksa`).
+    ExportInvalid,
+    /// Sudah ada ekspor yang berjalan.
+    ExportBusy,
+    /// Klip atau narasi tidak terbaca. `detail` = nomor langkah.
+    ExportMediaInvalid,
+    /// FFmpeg gagal merender satu langkah. `detail` = nomor langkah.
+    ExportStepFailed,
+    /// FFmpeg gagal menggabung segmen.
+    ExportJoinFailed,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
