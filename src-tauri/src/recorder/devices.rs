@@ -86,7 +86,8 @@ pub fn parse_dshow_microphones(stderr: &str) -> Vec<Microphone> {
     let mut last_was_audio = false;
 
     for line in stderr.lines() {
-        if !line.contains("dshow @") {
+        // Awalan baris berbeda antarversi: `[dshow @ ...]` atau `[in#0 @ ...]`.
+        if !line.trim_start().starts_with('[') {
             continue;
         }
         if line.contains("DirectShow video devices") {
@@ -163,6 +164,22 @@ mod tests {
         assert!(microphones[1].id.ends_with("wave_{BBBB}"));
     }
 
+    /// Keluaran asli FFmpeg 9.1 di PC uji (21 Des 2026).
+    const FFMPEG_9_FORMAT: &str = r#"[in#0 @ 0000012a5b0c20c0] "OBS Virtual Camera" (video)
+[in#0 @ 0000012a5b0c20c0]   Alternative name "@device_sw_{860BB310-5D01-11D0-BD3B-00A0C911CE86}\{A3FCE0F5-3493-419F-958A-ABA1250EC20B}"
+[in#0 @ 0000012a5b0c20c0] "CABLE Output (VB-Audio Virtual Cable)" (audio)
+[in#0 @ 0000012a5b0c20c0]   Alternative name "@device_cm_{33D9A762-90C8-11D0-BD43-00A0C911CE86}\wave_{BB189B20-47A9-4DB4-AC27-73F60D527E64}"
+Error opening input file dummy.
+"#;
+
+    #[test]
+    fn reads_ffmpeg_9_prefix() {
+        let microphones = parse_dshow_microphones(FFMPEG_9_FORMAT);
+        assert_eq!(microphones.len(), 1);
+        assert_eq!(microphones[0].name, "CABLE Output (VB-Audio Virtual Cable)");
+        assert!(microphones[0].id.starts_with("@device_cm_{33D9A762"));
+    }
+
     #[test]
     fn reads_old_sectioned_format() {
         let microphones = parse_dshow_microphones(OLD_FORMAT);
@@ -184,5 +201,6 @@ mod tests {
     #[test]
     fn no_devices_gives_empty_list() {
         assert!(parse_dshow_microphones("Could not enumerate audio only devices").is_empty());
+        assert!(parse_dshow_microphones("Error opening input file \"dummy\" (audio)").is_empty());
     }
 }

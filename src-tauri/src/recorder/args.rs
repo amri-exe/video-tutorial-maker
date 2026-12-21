@@ -92,15 +92,8 @@ pub fn record_args(options: &RecordOptions, output: &Path) -> Vec<String> {
     args.extend(text(&["-f", "lavfi", "-i"]));
     args.push(grab);
     if let Some(microphone) = &options.microphone {
-        args.extend(text(&[
-            "-f",
-            "dshow",
-            "-thread_queue_size",
-            "1024",
-            "-audio_buffer_size",
-            "50",
-            "-i",
-        ]));
+        // Tanpa `-thread_queue_size`: FFmpeg 9 menolaknya sebagai opsi input.
+        args.extend(text(&["-f", "dshow", "-audio_buffer_size", "50", "-i"]));
         args.push(format!("audio={microphone}"));
     }
     // `ddagrab` memberi frame di GPU; diturunkan ke RAM lalu dijadikan yuv420p
@@ -184,8 +177,17 @@ mod tests {
         options.microphone = Some("Mikrofon (USB Audio)".into());
         let args = record_args(&options, Path::new("out.mkv"));
         let at = args.iter().position(|arg| arg == "dshow").unwrap();
-        assert_eq!(args[at + 5], "-i");
-        assert_eq!(args[at + 6], "audio=Mikrofon (USB Audio)");
+        assert_eq!(
+            args[at..at + 5],
+            [
+                "dshow",
+                "-audio_buffer_size",
+                "50",
+                "-i",
+                "audio=Mikrofon (USB Audio)"
+            ]
+        );
+        assert!(!args.iter().any(|arg| arg == "-thread_queue_size"));
         assert!(args.join(" ").contains("-c:a aac -b:a 160k"));
     }
 
