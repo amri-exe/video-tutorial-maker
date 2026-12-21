@@ -1,6 +1,14 @@
 {
-  "app": { "name": "amrigolek Video Tutorial Maker", "loading": "Memuat…", "loadFailed": "Pengaturan gagal dimuat." },
-  "nav": { "projects": "Proyek", "settings": "Pengaturan" },
+  "app": {
+    "name": "amrigolek Video Tutorial Maker",
+    "loading": "Memuat…",
+    "loadFailed": "Pengaturan gagal dimuat."
+  },
+  "nav": {
+    "projects": "Proyek",
+    "settings": "Pengaturan",
+    "pilot": "Mode Otomatis"
+  },
   "projects": {
     "title": "Proyek",
     "emptyTitle": "Belum ada proyek",
@@ -12,7 +20,11 @@
   "settings": {
     "title": "Pengaturan",
     "subtitle": "Semua isian diisi manual dan disimpan di PC ini.",
-    "tabs": { "general": "Umum", "voice": "Suara AI", "pilot": "Pilot AI" },
+    "tabs": {
+      "general": "Umum",
+      "voice": "Suara AI",
+      "pilot": "Pilot AI"
+    },
     "general": {
       "title": "Tampilan",
       "language": "Bahasa",
@@ -36,7 +48,7 @@
       "notChosen": "Belum dipilih",
       "chosen": "Dipilih",
       "behaviorTitle": "Kecepatan dan batas pengaman",
-      "behaviorDescription": "Batas langkah dan batas biaya wajib diisi sebelum Mode Otomatis bisa jalan.",
+      "behaviorDescription": "Batas langkah dan batas token wajib diisi sebelum Mode Otomatis bisa jalan. Batas biaya hanya dijaga bila dua harga diisi.",
       "mouseSpeed": "Kecepatan mouse",
       "mouseSlow": "Lambat",
       "mouseMedium": "Sedang",
@@ -62,7 +74,11 @@
     "sampleText": "Teks contoh",
     "typingCps": "Kecepatan ketik (huruf per detik, 1–20)",
     "maxSteps": "Batas langkah per sesi",
-    "costLimitUsd": "Batas biaya per sesi (USD)"
+    "costLimitUsd": "Batas biaya per sesi (USD)",
+    "tokenLimit": "Batas token per sesi",
+    "priceInputUsdPerMtok": "Harga token masukan (USD per 1 juta)",
+    "priceOutputUsdPerMtok": "Harga token keluaran (USD per 1 juta)",
+    "pilotProvider": "Penyedia Pilot AI"
   },
   "actions": {
     "save": "Simpan",
@@ -82,7 +98,8 @@
     "unit": "Isi angka antara 0 dan 1",
     "positiveInt": "Isi bilangan bulat lebih dari 0",
     "positiveNumber": "Isi angka lebih dari 0",
-    "typingCps": "Isi bilangan bulat antara 1 dan 20"
+    "typingCps": "Isi bilangan bulat antara 1 dan 20",
+    "optional": "Opsional"
   },
   "errors": {
     "missing_field": "{{field}} belum diisi.",
@@ -94,6 +111,126 @@
     "http": "Layanan membalas galat (status {{detail}}).",
     "network": "Layanan tidak bisa dihubungi. Periksa koneksi internet.",
     "io": "Gagal membaca atau menulis berkas pengaturan.",
-    "unknown": "Terjadi galat yang tidak dikenal."
+    "unknown": "Terjadi galat yang tidak dikenal.",
+    "pilot_refused": "Layanan AI menolak permintaan ini.",
+    "pilot_bad_reply": "Balasan layanan AI tidak bisa dipahami ({{detail}}).",
+    "pilot_busy": "Mode Otomatis sedang berjalan.",
+    "pilot_idle": "Tidak ada Mode Otomatis yang berjalan.",
+    "pilot_unsupported": "Mode Otomatis hanya jalan di Windows.",
+    "pilot_device": "Mouse, keyboard, atau screenshot gagal ({{detail}}).",
+    "pilot_plan": "Rencana tidak sah ({{detail}}).",
+    "pilot_plan_detail": {
+      "empty": "Rencana kosong, atau ada langkah tanpa instruksi.",
+      "too_many_steps": "Jumlah langkah melebihi batas langkah di Pengaturan.",
+      "too_long": "Ada teks yang terlalu panjang."
+    },
+    "pilot_budget": "Batas pemakaian sesi tercapai ({{detail}}).",
+    "pilot_budget_detail": {
+      "tokens": "Batas token sesi tercapai. Pilot berhenti.",
+      "cost": "Batas biaya sesi tercapai. Pilot berhenti."
+    }
+  },
+  "pilot": {
+    "title": "Mode Otomatis",
+    "subtitle": "AI menggerakkan mouse dan mengetik sendiri. Rencana harus Anda setujui dulu.",
+    "notReady": {
+      "title": "Pengaturan belum lengkap",
+      "description": "Lengkapi ini di Pengaturan › Pilot AI.",
+      "provider": "Pilih penyedia (Claude API atau OpenAI API).",
+      "key": "Simpan Kunci API penyedia yang dipilih.",
+      "model": "Isi Model ID penyedia yang dipilih.",
+      "maxSteps": "Isi batas langkah per sesi.",
+      "tokenLimit": "Isi batas token per sesi."
+    },
+    "input": {
+      "title": "1. Masukan",
+      "description": "Tulis topik saja, atau tulis langkahnya sendiri.",
+      "modeTopic": "Topik",
+      "modeSteps": "Langkah saya",
+      "topicLabel": "Topik tutorial",
+      "topicPlaceholder": "Contoh: Cara menyimpan catatan di Notepad",
+      "stepsLabel": "Langkah",
+      "stepsPlaceholder": "Buka Notepad\nKetik sebuah kalimat\nSimpan berkas ke Desktop",
+      "stepsHint": "Satu baris satu langkah. Jangan menulis kata sandi di sini.",
+      "makePlan": "Susun rencana dengan AI",
+      "useAsIs": "Pakai apa adanya",
+      "needTopic": "Isi topik dulu.",
+      "needSteps": "Tulis minimal satu langkah.",
+      "planReady": "Rencana siap ditinjau. Pemakaian: {{tokens}} token.",
+      "planLocal": "Rencana dibuat dari tulisan Anda, tanpa AI."
+    },
+    "plan": {
+      "title": "2. Rencana",
+      "description": "Periksa dan ubah sebelum dijalankan. Pilot hanya mengerjakan langkah di sini.",
+      "empty": "Belum ada langkah.",
+      "stepLabel": "Langkah {{number}}",
+      "stepTitle": "Judul",
+      "instruction": "Yang dikerjakan pilot",
+      "narration": "Naskah narasi",
+      "onScreenText": "Teks di layar (boleh kosong)",
+      "secret": "Langkah rahasia: saya isi sendiri (kata sandi, OTP)",
+      "secretHint": "Pilot berhenti di langkah ini. Layar tidak dikirim ke AI sampai Anda menekan Lanjut.",
+      "moveUp": "Naikkan",
+      "moveDown": "Turunkan",
+      "remove": "Hapus langkah",
+      "add": "Tambah langkah",
+      "count": "{{total}} langkah",
+      "countMax": "{{total}} langkah, batas {{max}}",
+      "problem": {
+        "empty": "Rencana masih kosong.",
+        "missingInstruction": "Ada langkah tanpa isian \"Yang dikerjakan pilot\".",
+        "tooManySteps": "Jumlah langkah melebihi batas di Pengaturan."
+      }
+    },
+    "run": {
+      "start": "Jalankan",
+      "started": "Pilot dimulai.",
+      "warningTitle": "Sebelum pilot jalan",
+      "warningScreen": "Seluruh layar monitor utama dikirim sebagai screenshot ke {{provider}}.",
+      "warningClose": "Tutup dulu jendela berisi data pribadi: chat, email, bank, foto.",
+      "warningControl": "AI mengendalikan mouse dan keyboard. Jangan menyentuhnya saat pilot bekerja.",
+      "warningStop": "Henti darurat: tekan F8, atau dorong mouse ke pojok kiri atas layar.",
+      "warningSecret": "AI tidak mengetik kata sandi. Pilot berhenti, Anda mengisi sendiri, lalu tekan F9.",
+      "warningAck": "Saya sudah menutup jendela pribadi dan paham cara menghentikan pilot.",
+      "begin": "Mulai",
+      "cancel": "Batal"
+    },
+    "status": {
+      "title": "Status pilot",
+      "starting": "Menyiapkan…",
+      "step": "Langkah {{number}} dari {{total}}",
+      "actions": "{{total}} aksi",
+      "tokens": "{{used}} / {{limit}} token",
+      "cost": "≈ ${{cost}}"
+    },
+    "state": {
+      "countdown": "Mulai dalam {{seconds}}…",
+      "thinking": "AI sedang berpikir…",
+      "acting": "Pilot sedang bekerja…",
+      "waitingSecret": "Isi sendiri di layar, lalu tekan F9 atau Lanjut.",
+      "waitingRisky": "AI minta izin: {{reason}}",
+      "waitingFailed": "Langkah gagal: {{reason}}",
+      "finished": "Selesai.",
+      "stopped": "Dihentikan.",
+      "failed": "Sesi berhenti: {{reason}}"
+    },
+    "failReason": {
+      "too_many_turns": "terlalu banyak percobaan dalam satu langkah",
+      "unknown": "sebab tidak disebutkan"
+    },
+    "decision": {
+      "continue": "Lanjut (F9)",
+      "allow": "Izinkan",
+      "retry": "Ulangi",
+      "skip": "Lewati",
+      "stop": "Hentikan (F8)"
+    },
+    "report": {
+      "title": "Hasil sesi terakhir",
+      "done": "Selesai",
+      "skipped": "Dilewati",
+      "failed": "Gagal",
+      "recorder": "Perekam layar belum tersambung ke Mode Otomatis, jadi sesi ini belum menghasilkan klip."
+    }
   }
 }

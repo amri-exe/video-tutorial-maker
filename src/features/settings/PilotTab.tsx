@@ -12,11 +12,16 @@ import type { MouseSpeed, PilotProviderId } from "./types";
 import { ActionStatus, FormError, useAction } from "./useAction";
 import { numberToText, parseNumber, type NumberRule } from "./validation";
 
+// `required`: tidak boleh dikosongkan. `needed`: boleh disimpan kosong, tapi
+// Mode Otomatis tidak jalan sebelum diisi. Sisanya opsional.
 const numberFields = [
-  { name: "typingCps", rule: "typingCps", required: true },
-  { name: "maxSteps", rule: "positiveInt", required: false },
-  { name: "costLimitUsd", rule: "positiveNumber", required: false },
-] as const satisfies readonly { name: string; rule: NumberRule; required: boolean }[];
+  { name: "typingCps", rule: "typingCps", required: true, needed: true },
+  { name: "maxSteps", rule: "positiveInt", required: false, needed: true },
+  { name: "tokenLimit", rule: "positiveInt", required: false, needed: true },
+  { name: "costLimitUsd", rule: "positiveNumber", required: false, needed: false },
+  { name: "priceInputUsdPerMtok", rule: "positiveNumber", required: false, needed: false },
+  { name: "priceOutputUsdPerMtok", rule: "positiveNumber", required: false, needed: false },
+] as const satisfies readonly { name: string; rule: NumberRule; required: boolean; needed: boolean }[];
 
 type NumberFieldName = (typeof numberFields)[number]["name"];
 
@@ -31,7 +36,10 @@ export function PilotTab() {
   const [draft, setDraft] = useState<Record<NumberFieldName, string>>({
     typingCps: numberToText(pilot.typingCps),
     maxSteps: numberToText(pilot.maxSteps),
+    tokenLimit: numberToText(pilot.tokenLimit),
     costLimitUsd: numberToText(pilot.costLimitUsd),
+    priceInputUsdPerMtok: numberToText(pilot.priceInputUsdPerMtok),
+    priceOutputUsdPerMtok: numberToText(pilot.priceOutputUsdPerMtok),
   });
   const [invalid, setInvalid] = useState<ReadonlySet<NumberFieldName>>(new Set());
 
@@ -64,7 +72,10 @@ export function PilotTab() {
           mouseSpeed,
           typingCps: values.typingCps ?? current.pilot.typingCps,
           maxSteps: values.maxSteps,
+          tokenLimit: values.tokenLimit,
           costLimitUsd: values.costLimitUsd,
+          priceInputUsdPerMtok: values.priceInputUsdPerMtok,
+          priceOutputUsdPerMtok: values.priceOutputUsdPerMtok,
         },
       }));
       return t("status.saved");
@@ -135,7 +146,13 @@ export function PilotTab() {
             <Field
               key={field.name}
               label={t(`fields.${field.name}`)}
-              hint={draft[field.name].trim() === "" ? t("validation.required") : undefined}
+              hint={
+                draft[field.name].trim() !== ""
+                  ? undefined
+                  : field.needed
+                    ? t("validation.required")
+                    : t("validation.optional")
+              }
               error={invalid.has(field.name) ? t(`validation.${field.rule}`) : undefined}
             >
               {(control) => (

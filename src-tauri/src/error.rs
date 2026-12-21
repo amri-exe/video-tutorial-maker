@@ -24,6 +24,22 @@ pub enum ErrorCode {
     Network,
     /// Gagal membaca atau menulis berkas pengaturan.
     Io,
+    /// Layanan AI menolak permintaan Mode Otomatis.
+    PilotRefused,
+    /// Balasan layanan AI tidak bisa dipahami. `detail` = keterangan singkat.
+    PilotBadReply,
+    /// Mode Otomatis sedang berjalan.
+    PilotBusy,
+    /// Tidak ada Mode Otomatis yang berjalan atau menunggu.
+    PilotIdle,
+    /// Mode Otomatis hanya jalan di Windows.
+    PilotUnsupported,
+    /// Mouse, keyboard, atau screenshot gagal. `detail` = keterangan singkat.
+    PilotDevice,
+    /// Rencana tidak sah. `detail` = sebabnya (`empty`, `too_many_steps`, `too_long`).
+    PilotPlan,
+    /// Batas pemakaian sesi tercapai. `detail` = `tokens` atau `cost`.
+    PilotBudget,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]

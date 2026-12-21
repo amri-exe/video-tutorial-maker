@@ -21,7 +21,10 @@ export interface Settings {
     mouseSpeed: MouseSpeed;
     typingCps: number;
     maxSteps: number | null;
+    tokenLimit: number | null;
     costLimitUsd: number | null;
+    priceInputUsdPerMtok: number | null;
+    priceOutputUsdPerMtok: number | null;
   };
 }
 
@@ -36,7 +39,15 @@ export type ErrorCode =
   | "rate_limited"
   | "http"
   | "network"
-  | "io";
+  | "io"
+  | "pilot_refused"
+  | "pilot_bad_reply"
+  | "pilot_busy"
+  | "pilot_idle"
+  | "pilot_unsupported"
+  | "pilot_device"
+  | "pilot_plan"
+  | "pilot_budget";
 
 export interface AppError {
   code: ErrorCode;

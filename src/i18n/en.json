@@ -1,6 +1,14 @@
 {
-  "app": { "name": "amrigolek Video Tutorial Maker", "loading": "Loading…", "loadFailed": "Settings failed to load." },
-  "nav": { "projects": "Projects", "settings": "Settings" },
+  "app": {
+    "name": "amrigolek Video Tutorial Maker",
+    "loading": "Loading…",
+    "loadFailed": "Settings failed to load."
+  },
+  "nav": {
+    "projects": "Projects",
+    "settings": "Settings",
+    "pilot": "Auto Mode"
+  },
   "projects": {
     "title": "Projects",
     "emptyTitle": "No projects yet",
@@ -12,7 +20,11 @@
   "settings": {
     "title": "Settings",
     "subtitle": "Every field is filled in by hand and stored on this PC.",
-    "tabs": { "general": "General", "voice": "AI Voice", "pilot": "AI Pilot" },
+    "tabs": {
+      "general": "General",
+      "voice": "AI Voice",
+      "pilot": "AI Pilot"
+    },
     "general": {
       "title": "Appearance",
       "language": "Language",
@@ -36,7 +48,7 @@
       "notChosen": "Not chosen",
       "chosen": "Chosen",
       "behaviorTitle": "Speed and safety limits",
-      "behaviorDescription": "The step limit and cost limit must be filled in before Automatic Mode can run.",
+      "behaviorDescription": "The step limit and token limit must be filled in before Auto Mode can run. The cost limit is only enforced when both prices are filled in.",
       "mouseSpeed": "Mouse speed",
       "mouseSlow": "Slow",
       "mouseMedium": "Medium",
@@ -62,7 +74,11 @@
     "sampleText": "Sample text",
     "typingCps": "Typing speed (characters per second, 1–20)",
     "maxSteps": "Step limit per session",
-    "costLimitUsd": "Cost limit per session (USD)"
+    "costLimitUsd": "Cost limit per session (USD)",
+    "tokenLimit": "Token limit per session",
+    "priceInputUsdPerMtok": "Input token price (USD per 1 million)",
+    "priceOutputUsdPerMtok": "Output token price (USD per 1 million)",
+    "pilotProvider": "Pilot AI provider"
   },
   "actions": {
     "save": "Save",
@@ -82,7 +98,8 @@
     "unit": "Enter a number between 0 and 1",
     "positiveInt": "Enter a whole number above 0",
     "positiveNumber": "Enter a number above 0",
-    "typingCps": "Enter a whole number between 1 and 20"
+    "typingCps": "Enter a whole number between 1 and 20",
+    "optional": "Optional"
   },
   "errors": {
     "missing_field": "{{field}} is not filled in.",
@@ -94,6 +111,126 @@
     "http": "The service returned an error (status {{detail}}).",
     "network": "The service could not be reached. Check the internet connection.",
     "io": "Failed to read or write the settings file.",
-    "unknown": "An unknown error occurred."
+    "unknown": "An unknown error occurred.",
+    "pilot_refused": "The AI service declined this request.",
+    "pilot_bad_reply": "The AI service's reply could not be understood ({{detail}}).",
+    "pilot_busy": "Auto Mode is already running.",
+    "pilot_idle": "Auto Mode is not running.",
+    "pilot_unsupported": "Auto Mode only runs on Windows.",
+    "pilot_device": "The mouse, keyboard or screenshot failed ({{detail}}).",
+    "pilot_plan": "The plan is not valid ({{detail}}).",
+    "pilot_plan_detail": {
+      "empty": "The plan is empty, or a step has no instruction.",
+      "too_many_steps": "The plan has more steps than the step limit in Settings.",
+      "too_long": "Some text is too long."
+    },
+    "pilot_budget": "The session's usage limit was reached ({{detail}}).",
+    "pilot_budget_detail": {
+      "tokens": "The session's token limit was reached. The pilot stopped.",
+      "cost": "The session's cost limit was reached. The pilot stopped."
+    }
+  },
+  "pilot": {
+    "title": "Auto Mode",
+    "subtitle": "The AI moves the mouse and types by itself. You approve the plan first.",
+    "notReady": {
+      "title": "Settings are incomplete",
+      "description": "Complete these in Settings › Pilot AI.",
+      "provider": "Choose a provider (Claude API or OpenAI API).",
+      "key": "Save the API key of the chosen provider.",
+      "model": "Fill in the Model ID of the chosen provider.",
+      "maxSteps": "Fill in the step limit per session.",
+      "tokenLimit": "Fill in the token limit per session."
+    },
+    "input": {
+      "title": "1. Input",
+      "description": "Write just a topic, or write the steps yourself.",
+      "modeTopic": "Topic",
+      "modeSteps": "My steps",
+      "topicLabel": "Tutorial topic",
+      "topicPlaceholder": "Example: How to save a note in Notepad",
+      "stepsLabel": "Steps",
+      "stepsPlaceholder": "Open Notepad\nType a sentence\nSave the file to the Desktop",
+      "stepsHint": "One step per line. Do not write passwords here.",
+      "makePlan": "Make a plan with AI",
+      "useAsIs": "Use as written",
+      "needTopic": "Fill in a topic first.",
+      "needSteps": "Write at least one step.",
+      "planReady": "The plan is ready for review. Usage: {{tokens}} tokens.",
+      "planLocal": "The plan was made from your text, without AI."
+    },
+    "plan": {
+      "title": "2. Plan",
+      "description": "Check and edit before running. The pilot only does the steps listed here.",
+      "empty": "No steps yet.",
+      "stepLabel": "Step {{number}}",
+      "stepTitle": "Title",
+      "instruction": "What the pilot does",
+      "narration": "Narration script",
+      "onScreenText": "On-screen text (may be empty)",
+      "secret": "Secret step: I fill it in myself (password, OTP)",
+      "secretHint": "The pilot stops at this step. The screen is not sent to the AI until you press Continue.",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "remove": "Remove step",
+      "add": "Add step",
+      "count": "{{total}} steps",
+      "countMax": "{{total}} steps, limit {{max}}",
+      "problem": {
+        "empty": "The plan is still empty.",
+        "missingInstruction": "A step has nothing under \"What the pilot does\".",
+        "tooManySteps": "The plan has more steps than the limit in Settings."
+      }
+    },
+    "run": {
+      "start": "Run",
+      "started": "The pilot has started.",
+      "warningTitle": "Before the pilot runs",
+      "warningScreen": "The whole primary monitor is sent as screenshots to {{provider}}.",
+      "warningClose": "First close windows with private data: chat, email, banking, photos.",
+      "warningControl": "The AI controls the mouse and keyboard. Do not touch them while the pilot works.",
+      "warningStop": "Emergency stop: press F8, or push the mouse into the top-left corner of the screen.",
+      "warningSecret": "The AI does not type passwords. The pilot stops, you fill them in, then press F9.",
+      "warningAck": "I have closed private windows and I know how to stop the pilot.",
+      "begin": "Start",
+      "cancel": "Cancel"
+    },
+    "status": {
+      "title": "Pilot status",
+      "starting": "Getting ready…",
+      "step": "Step {{number}} of {{total}}",
+      "actions": "{{total}} actions",
+      "tokens": "{{used}} / {{limit}} tokens",
+      "cost": "≈ ${{cost}}"
+    },
+    "state": {
+      "countdown": "Starting in {{seconds}}…",
+      "thinking": "The AI is thinking…",
+      "acting": "The pilot is working…",
+      "waitingSecret": "Fill it in yourself on screen, then press F9 or Continue.",
+      "waitingRisky": "The AI asks permission: {{reason}}",
+      "waitingFailed": "Step failed: {{reason}}",
+      "finished": "Finished.",
+      "stopped": "Stopped.",
+      "failed": "Session ended: {{reason}}"
+    },
+    "failReason": {
+      "too_many_turns": "too many attempts in one step",
+      "unknown": "no reason given"
+    },
+    "decision": {
+      "continue": "Continue (F9)",
+      "allow": "Allow",
+      "retry": "Retry",
+      "skip": "Skip",
+      "stop": "Stop (F8)"
+    },
+    "report": {
+      "title": "Last session result",
+      "done": "Done",
+      "skipped": "Skipped",
+      "failed": "Failed",
+      "recorder": "The screen recorder is not connected to Auto Mode yet, so this session produced no clip."
+    }
   }
 }

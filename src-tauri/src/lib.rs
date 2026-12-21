@@ -6,12 +6,14 @@
 
 pub mod commands;
 pub mod error;
+pub mod pilot;
 pub mod providers;
 pub mod secrets;
 pub mod settings;
 
 pub fn run() {
     tauri::Builder::default()
+        .manage(pilot::commands::PilotState::default())
         .invoke_handler(tauri::generate_handler![
             commands::pengaturan_muat,
             commands::pengaturan_simpan,
@@ -20,6 +22,12 @@ pub fn run() {
             commands::kunci_hapus,
             commands::koneksi_uji,
             commands::suara_coba,
+            pilot::commands::pilot_rencana_susun,
+            pilot::commands::pilot_jalankan,
+            pilot::commands::pilot_keputusan,
+            pilot::commands::pilot_hentikan,
+            pilot::commands::pilot_status,
+            pilot::commands::pilot_laporan,
         ])
         .run(tauri::generate_context!())
         .expect("gagal menjalankan aplikasi");

@@ -96,8 +96,14 @@ pub struct PilotSettings {
     pub typing_cps: u32,
     /// Batas langkah per sesi. Wajib diisi sebelum Mode Otomatis jalan.
     pub max_steps: Option<u32>,
-    /// Batas biaya per sesi dalam USD. Wajib diisi sebelum Mode Otomatis jalan.
+    /// Batas token (satuan pemakaian AI) per sesi. Wajib diisi sebelum Mode Otomatis jalan.
+    pub token_limit: Option<u64>,
+    /// Batas biaya per sesi dalam USD. Hanya bisa dijaga bila dua harga di bawah diisi.
     pub cost_limit_usd: Option<f64>,
+    /// Harga token masukan, USD per 1 juta token. Opsional.
+    pub price_input_usd_per_mtok: Option<f64>,
+    /// Harga token keluaran, USD per 1 juta token. Opsional.
+    pub price_output_usd_per_mtok: Option<f64>,
 }
 
 pub const TYPING_CPS_MIN: u32 = 1;
@@ -113,7 +119,10 @@ impl Default for PilotSettings {
             mouse_speed: MouseSpeed::default(),
             typing_cps: TYPING_CPS_DEFAULT,
             max_steps: None,
+            token_limit: None,
             cost_limit_usd: None,
+            price_input_usd_per_mtok: None,
+            price_output_usd_per_mtok: None,
         }
     }
 }
@@ -149,9 +158,19 @@ impl Settings {
         if self.pilot.max_steps == Some(0) {
             return Err(AppError::invalid_field("maxSteps"));
         }
-        if let Some(limit) = self.pilot.cost_limit_usd {
-            if !limit.is_finite() || limit <= 0.0 {
-                return Err(AppError::invalid_field("costLimitUsd"));
+        if self.pilot.token_limit == Some(0) {
+            return Err(AppError::invalid_field("tokenLimit"));
+        }
+        for (field, value) in [
+            ("costLimitUsd", self.pilot.cost_limit_usd),
+            ("priceInputUsdPerMtok", self.pilot.price_input_usd_per_mtok),
+            (
+                "priceOutputUsdPerMtok",
+                self.pilot.price_output_usd_per_mtok,
+            ),
+        ] {
+            if value.is_some_and(|number| !number.is_finite() || number <= 0.0) {
+                return Err(AppError::invalid_field(field));
             }
         }
         Ok(self)
@@ -217,6 +236,9 @@ mod tests {
         assert!(settings.pilot.openai_model_id.is_empty());
         assert_eq!(settings.pilot.max_steps, None);
         assert_eq!(settings.pilot.cost_limit_usd, None);
+        assert_eq!(settings.pilot.token_limit, None);
+        assert_eq!(settings.pilot.price_input_usd_per_mtok, None);
+        assert_eq!(settings.pilot.price_output_usd_per_mtok, None);
         assert_eq!(settings.pilot.mouse_speed, MouseSpeed::Medium);
         assert_eq!(settings.pilot.typing_cps, 8);
     }
@@ -275,6 +297,20 @@ mod tests {
         assert_eq!(
             save(dir.path(), settings).unwrap_err().code,
             ErrorCode::InvalidField
+        );
+
+        let mut settings = Settings::default();
+        settings.pilot.token_limit = Some(0);
+        assert_eq!(
+            save(dir.path(), settings).unwrap_err(),
+            AppError::invalid_field("tokenLimit")
+        );
+
+        let mut settings = Settings::default();
+        settings.pilot.price_output_usd_per_mtok = Some(-1.0);
+        assert_eq!(
+            save(dir.path(), settings).unwrap_err(),
+            AppError::invalid_field("priceOutputUsdPerMtok")
         );
 
         let mut settings = Settings::default();

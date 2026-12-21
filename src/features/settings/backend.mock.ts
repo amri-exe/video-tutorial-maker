@@ -19,7 +19,10 @@ export const defaultSettings: Settings = {
     mouseSpeed: "medium",
     typingCps: 8,
     maxSteps: null,
+    tokenLimit: null,
     costLimitUsd: null,
+    priceInputUsdPerMtok: null,
+    priceOutputUsdPerMtok: null,
   },
 };
 
